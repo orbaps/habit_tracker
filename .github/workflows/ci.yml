@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint compile
+        run: python -m compileall app
+      - name: Run backend tests
+        env:
+          DATABASE_URL: sqlite:///./ci_test.db
+          ALLOW_INSECURE_DEV_AUTH: "true"
+          AUTO_CREATE_TABLES: "true"
+        run: pytest -q
+
+  web-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm install
+      - name: Web typecheck
+        run: npm run typecheck:web
+      - name: Web build
+        run: npm run build:web
+      - name: Mobile typecheck
+        run: npm run typecheck:mobile

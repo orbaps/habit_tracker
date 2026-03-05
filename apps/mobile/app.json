@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Forge Habit OS",
+    "slug": "forge-habit-os",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#08090D"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.forge.habitos",
+      "infoPlist": {
+        "NSCalendarsUsageDescription": "Forge uses calendar access to sync your habit reminders.",
+        "NSUserTrackingUsageDescription": "Forge tracks productivity focus usage for your private dashboard."
+      }
+    },
+    "android": {
+      "package": "com.forge.habitos",
+      "permissions": ["READ_CALENDAR", "WRITE_CALENDAR"]
+    },
+    "extra": {
+      "apiBaseUrl": "http://localhost:8000",
+      "firebaseApiKey": "",
+      "firebaseAuthDomain": "",
+      "firebaseProjectId": "",
+      "firebaseAppId": "",
+      "googleExpoClientId": ""
+    }
+  }
+}

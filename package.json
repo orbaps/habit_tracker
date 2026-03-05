@@ -1,0 +1,19 @@
+{
+  "name": "forge-habit-os",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "services/slack-bot",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:mobile": "npm --workspace apps/mobile run start",
+    "dev:slack": "npm --workspace services/slack-bot run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "typecheck:web": "npm --workspace apps/web run typecheck",
+    "typecheck:mobile": "npm --workspace apps/mobile run typecheck"
+  }
+}

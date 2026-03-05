@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  background: #090b10;
+  color: #f4f7ff;
+}
+
+.wrap {
+  padding: 14px;
+}
+
+.card {
+  margin: 12px 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+
+p {
+  color: #a4aec2;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+button {
+  border: 0;
+  background: #c1ff2f;
+  color: #081000;
+  font-weight: 800;
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
